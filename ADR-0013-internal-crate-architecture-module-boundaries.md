@@ -2,7 +2,7 @@
 
 **Status:** accepted
 
-Penny Pilot's earlier four-crate sketch is refined into an eight-member Cargo workspace with strict hexagonal dependency direction, a single binary, an application-service layer shared by HTTP and MCP, a typed API-error boundary, and structured logging. Seven product crates keep the earlier scope: `core` (pure domain), `persistence` (SQLite), `adapters` (external I/O), `server` (the Laravel Rust application: HTTP + MCP + CLI), `api` (transport DTOs), `client` (typed HTTP/SSE client), and `app` (gpui desktop). The eighth, `test-support`, is dev-only: it holds the `FakeModel` and `FakeSecretStore` doubles the end-to-end suite injects, depends on `core` alone, and appears only in `server`'s `[dev-dependencies]`, so its doubles never link into the `penny-pilot` binary (#52).
+Penny Pilot's earlier four-crate sketch is refined into an eight-member Cargo workspace with strict hexagonal dependency direction, a single binary, an application-service layer shared by HTTP and MCP, a typed API-error boundary, and structured logging. The seven shipped crates are: `core` (pure domain), `persistence` (SQLite), `adapters` (external I/O), `server` (the Laravel Rust application: HTTP + MCP + CLI), `api` (transport DTOs), `client` (typed HTTP/SSE client), and `app` (gpui desktop). Ticket #52 added the eighth, `test-support`, which is dev-only: it holds the `FakeModel` and `FakeSecretStore` doubles the end-to-end suite injects, depends on `core` alone, and appears only in `server`'s `[dev-dependencies]`, so its doubles never link into the `penny-pilot` binary.
 
 ## Considered Options
 
