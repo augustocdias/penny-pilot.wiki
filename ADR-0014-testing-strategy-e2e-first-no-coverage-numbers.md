@@ -2,7 +2,7 @@
 
 **Status:** accepted
 
-Penny Pilot tests every flow end-to-end against a real in-process application boot and a real temporary SQLite database, unit-tests only the pure, dependency-free domain logic, and never re-tests third-party library behavior or chases coverage percentages. This settles the test seams across the seven-crate workspace (ADR-0013) and the async categorization, MCP trust, backup/restore, and cross-currency transfer paths.
+Penny Pilot tests every flow end-to-end against a real in-process application boot and a real temporary SQLite database, unit-tests only the pure, dependency-free domain logic, and never re-tests third-party library behavior or chases coverage percentages. This settles the test seams across the eight-member workspace (ADR-0013), including the dev-only `test-support` crate that holds the end-to-end doubles, and the async categorization, MCP trust, backup/restore, and cross-currency transfer paths.
 
 ## Decision
 
