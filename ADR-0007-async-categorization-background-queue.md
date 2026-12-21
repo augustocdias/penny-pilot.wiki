@@ -10,5 +10,5 @@ When a transaction is saved without a category (manual entry or batch ingest), i
 
 ## Consequences
 
-- Adds a queue table and a `queue:work` worker process to the runtime topology; the app runs as supervised services (a `serve` process for the API and the MCP server over HTTP/SSE, a worker, and a scheduler). The MCP server is served over HTTP/SSE by the same always-on process as the API (per ADR-0004's one-surface principle), not over stdio.
+- Adds a queue table and a `queue:work` worker process to the runtime topology; the app runs as supervised services (a `serve` process for the API and the MCP server over HTTP, a worker, and a scheduler). The MCP server is served over HTTP by the same always-on process as the API (per ADR-0004's one-surface principle), not over stdio.
 - "Pending" and "uncategorized" are separate states with different UX: pending resolves automatically when a model appears; uncategorized surfaces in the review queue for the user to triage.
