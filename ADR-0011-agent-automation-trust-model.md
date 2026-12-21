@@ -10,6 +10,6 @@ External agents drive Penny Pilot over its MCP surface (map #1 / #12): Hermes ca
 
 ## Consequences
 
-- Every mutating MCP tool accepts an optional idempotency key; the server stores it and returns the same result on replay. A natural-key match (account + amount + merchant within 24h) catches replays that lack a key, and a source transaction id dedups directly, ignoring the window.
+- Every mutating MCP tool accepts an optional idempotency key; the server stores it and returns the same result on replay. A natural-key match (account + amount + merchant + transaction type + the `occurred_at` day, against a row written within 24h) catches replays that lack a key, and a source transaction id dedups directly, ignoring the window.
 - A `confirm` tool returns "needs approval" with an id; the operation is stored as a pending-approval entity (operation, parameters, id, 24h expiry) in a review queue, and the agent retries with the id once approved. An unapproved id expires after 24h and the operation is cancelled.
 - The trust model gates MCP agent actions only; human desktop actions and internal auto-categorization (ADR-0003/0006/0007) are unaffected.
